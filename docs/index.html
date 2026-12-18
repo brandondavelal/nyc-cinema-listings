@@ -9,41 +9,17 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:           #ffffff;
-      --surface:      #ffffff;
-      --card:         #ffffff;
-      --card-hover:   #faf9f8;
-      --border:       rgba(0,0,0,0.07);
-      --border-hover: rgba(0,0,0,0.22);
-      --text:         #0a0a0a;
-      --text-secondary: #2c2c2c;
-      --text-muted:   #666;
-      --text-dim:     #aaa;
-      --metrograph:   #c01c1c;
-      --nitehawk-w:   #0e5fa3;
-      --ifc:          #0e7a32;
-      --roxy:         #b85a00;
-      --lowcinema:    #6200c9;
-      --quad:         #b8166f;
-      --syndicated:   #2f9e44;
-      --paris:        #1864ab;
-      --filmforum:    #c27803;
-      --anthology:    #862e9c;
-      --japansociety: #d6336c;
-      --momi:         #0c8599;
-      --bam:          #1971c2;
-      --spectacle:    #e8590c;
-      --lalliance:    #099268;
-      --angelika:     #4263eb;
-      --villageeast:  #a61e4d;
-      --cinema123:    #5c940d;
-      --ticket-green: #2f9e44;
-      --ticket-orange: #d97706;
+      --black:      #0a0a0a;
+      --grey-medium: #666666;
+      --grey-light:  #aaaaaa;
+      --grey-faint:  #eeeeee;
+      --white:      #ffffff;
+      --orange:     #d97706; /* the one accent: "Only day" */
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--white);
+      color: var(--black);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
@@ -52,7 +28,7 @@
     /* ── Sticky nav wrapper (filters + day tabs) ─────────────────── */
     .sticky-nav {
       position: sticky; top: 0; z-index: 200;
-      background: var(--surface);
+      background: var(--white);
       visibility: hidden;
     }
     .sticky-nav.visible {
@@ -64,34 +40,33 @@
       cursor: pointer; user-select: none;
       /* Stretch to chip row height via parent align-items: stretch */
       padding: 0 0; border: 1.5px solid transparent;
-      font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+      font-size: 0.78rem; font-weight: 600; color: var(--grey-medium);
       transition: color 0.12s;
     }
-    .large-toggle:hover { color: var(--text); }
-    .large-toggle.active { color: var(--text); }
-    #week-btn span { font-weight: 400; color: var(--text); }
+    .large-toggle:hover { color: var(--black); }
+    .large-toggle.active { color: var(--black); }
     .toggle-track {
       position: relative; flex-shrink: 0;
       width: 38px; height: 22px;
-      background: transparent; border: 1px solid var(--text);
+      background: transparent; border: 1px solid var(--black);
       transition: background 0.15s;
     }
     .toggle-thumb {
       position: absolute;
       /* 2px inset top/bottom; width follows from that so it stays square */
       top: 2px; bottom: 2px; left: 2px;
-      aspect-ratio: 1 / 1; background: var(--text);
+      aspect-ratio: 1 / 1; background: var(--black);
       transition: left 0.15s;
     }
-    .large-toggle:hover .toggle-track { background: var(--card-hover); }
-    .large-toggle.active .toggle-track { background: var(--text); border-color: var(--text); }
-    .large-toggle.active .toggle-thumb { left: auto; right: 2px; background: #fff; }
+    .large-toggle:hover .toggle-track { background: var(--grey-faint); }
+    .large-toggle.active .toggle-track { background: var(--black); border-color: var(--black); }
+    .large-toggle.active .toggle-thumb { left: auto; right: 2px; background: var(--white); }
 
     .filters-top {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px; border-bottom: 1px solid var(--border); background: var(--surface);
+      padding: 12px; border-bottom: 1px solid var(--grey-faint); background: var(--white);
     }
-    .cinema-title { font-size: 1rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .cinema-title { font-size: 1rem; font-weight: 800; color: var(--black); letter-spacing: -0.02em; }
     #liked-toggle { display: none; }
 
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -101,15 +76,15 @@
     .mobile-filter-btn {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding: 10px 14px;
-      background: var(--surface); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 600; color: var(--text);
+      background: var(--white); border: 1px solid var(--grey-faint);
+      font-size: 0.82rem; font-weight: 600; color: var(--black);
       cursor: pointer;
     }
-    .mobile-filter-btn:active { background: #f2f2f2; }
-    .mobile-filter-chevron { flex-shrink: 0; color: var(--text-muted); }
+    .mobile-filter-btn:active { background: var(--grey-faint); }
+    .mobile-filter-chevron { flex-shrink: 0; color: var(--grey-medium); }
 
     .mobile-panel-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      position: fixed; inset: 0; background: color-mix(in srgb, var(--black) 40%, transparent);
       opacity: 0; pointer-events: none; transition: opacity 0.2s;
       z-index: 210;
     }
@@ -117,56 +92,56 @@
 
     .mobile-panel {
       position: fixed; top: 0; right: 0; bottom: 0; width: 82%; max-width: 340px;
-      background: #fff; z-index: 211;
+      background: var(--white); z-index: 211;
       transform: translateX(100%); transition: transform 0.25s ease;
       display: flex; flex-direction: column;
-      box-shadow: -2px 0 12px rgba(0,0,0,0.15);
+      box-shadow: -2px 0 12px color-mix(in srgb, var(--black) 15%, transparent);
     }
     .mobile-panel.open { transform: translateX(0); }
     /* Theater panel slides in from the left instead of the right */
     #mobile-theater-panel {
       right: auto; left: 0;
       transform: translateX(-100%);
-      box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+      box-shadow: 2px 0 12px color-mix(in srgb, var(--black) 15%, transparent);
     }
     #mobile-theater-panel.open { transform: translateX(0); }
     .mobile-panel-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+      padding: 16px; border-bottom: 1px solid var(--grey-faint); flex-shrink: 0;
     }
     .mobile-panel-title { font-size: 1rem; font-weight: 800; }
     .mobile-panel-close {
-      background: none; border: none; font-size: 1.4rem; line-height: 1; color: var(--text-muted);
+      background: none; border: none; font-size: 1.4rem; line-height: 1; color: var(--grey-medium);
       cursor: pointer; padding: 4px 8px;
     }
-    .mobile-panel-close:hover { color: var(--text); }
+    .mobile-panel-close:hover { color: var(--black); }
     .mobile-panel-body { overflow-y: auto; flex: 1; padding: 8px 0; }
 
     .mobile-panel-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       width: 100%; padding: 12px 16px; background: none; border: none;
-      font-size: 0.9rem; font-weight: 600; color: var(--text); text-align: left; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600; color: var(--black); text-align: left; cursor: pointer;
     }
-    .mobile-panel-row:active { background: #f7f7f7; }
-    .mobile-panel-row.selected { background: #f5f5f5; }
+    .mobile-panel-row:active { background: var(--grey-faint); }
+    .mobile-panel-row.selected { background: var(--grey-faint); }
     /* Theater rows already show state via the checkbox — skip the fill */
     #mobile-theater-list .mobile-panel-row.selected { background: none; }
     .mobile-panel-row .mobile-row-check {
-      flex-shrink: 0; width: 18px; height: 18px; border: 1px solid var(--border);
+      flex-shrink: 0; width: 18px; height: 18px; border: 1px solid var(--grey-faint);
       display: flex; align-items: center; justify-content: center; color: transparent;
       font-size: 0.7rem;
     }
-    .mobile-panel-row.selected .mobile-row-check { background: var(--text); border-color: var(--text); color: #fff; }
-    .mobile-panel-row .mobile-row-count { font-size: 0.72rem; font-weight: 500; color: var(--text-dim); }
-    .mobile-panel-divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .mobile-panel-row.selected .mobile-row-check { background: var(--black); border-color: var(--black); color: var(--white); }
+    .mobile-panel-row .mobile-row-count { font-size: 0.72rem; font-weight: 500; color: var(--grey-light); }
+    .mobile-panel-divider { height: 1px; background: var(--grey-faint); margin: 4px 0; }
 
     /* ── Theater filter chips ─────────────────────────────────────── */
     .theater-row {
       padding: 10px 12px; display: flex; align-items: center; gap: 8px;
-      border-bottom: 1px solid var(--border); background: var(--surface);
+      border-bottom: 1px solid var(--grey-faint); background: var(--white);
     }
     .theater-row .theater-chip[data-t="all"] { flex-shrink: 0; }
-    .theater-row-divider { flex-shrink: 0; width: 1px; align-self: stretch; background: var(--border); }
+    .theater-row-divider { flex-shrink: 0; width: 1px; align-self: stretch; background: var(--grey-faint); }
     .theater-carousel-wrap { position: relative; flex: 1; min-width: 0; }
     .theater-carousel {
       display: flex; align-items: center; gap: 7px;
@@ -176,18 +151,18 @@
     .chip {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 5px 13px;
-      border: 1px solid var(--border);
-      background: transparent; color: var(--text-muted);
+      border: 1px solid var(--grey-faint);
+      background: transparent; color: var(--grey-medium);
       font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em;
       cursor: pointer; transition: all 0.12s; white-space: nowrap;
     }
     /* "All Theaters" active = solid black */
-    .chip:hover                { border-color: var(--text); color: var(--text); }
-    .chip.active[data-t="all"] { background: var(--text); color: #fff; border-color: var(--text); }
-    .chip[data-t="all"]:hover  { background: var(--text); color: #fff; border-color: var(--text); }
+    .chip:hover                { border-color: var(--black); color: var(--black); }
+    .chip.active[data-t="all"] { background: var(--black); color: var(--white); border-color: var(--black); }
+    .chip[data-t="all"]:hover  { background: var(--black); color: var(--white); border-color: var(--black); }
 
     /* Theater chips — plain black & white, same treatment as "All Theaters" */
-    .chip.active.theater-chip { background: var(--text); color: #fff; border-color: var(--text); }
+    .chip.active.theater-chip { background: var(--black); color: var(--white); border-color: var(--black); }
     /* Hover (unselected theater chips) = same outlined look as unchecked, plus an underline */
     .chip.theater-chip[data-t]:not([data-t="all"]):not(.active):hover {
       background: transparent;
@@ -197,17 +172,17 @@
     /* ── Day tabs + nav ───────────────────────────────────────────── */
     .day-tabs-outer {
       display: flex; align-items: stretch; height: auto;
-      background: var(--surface); border-bottom: 1px solid var(--border);
+      background: var(--white); border-bottom: 1px solid var(--grey-faint);
     }
     .day-nav-btn {
       flex-shrink: 0; background: none; border: none;
-      border-right: 1px solid var(--border);
-      color: var(--text-muted); width: 42px;
+      border-right: 1px solid var(--grey-faint);
+      color: var(--grey-medium); width: 42px;
       cursor: pointer; font-size: 1.1rem; font-weight: 400;
       transition: color 0.12s, background 0.12s;
     }
-    .day-nav-btn:last-child { border-right: none; border-left: 1px solid var(--border); }
-    .day-nav-btn:hover { color: var(--text); background: #f7f7f7; }
+    .day-nav-btn:last-child { border-right: none; border-left: 1px solid var(--grey-faint); }
+    .day-nav-btn:hover { color: var(--black); background: var(--grey-faint); }
     .day-tabs-wrap {
       flex: 1; padding: 0; overflow-x: auto; scrollbar-width: none;
     }
@@ -216,20 +191,20 @@
     .day-tab {
       display: flex; flex-direction: column; align-items: center;
       padding: 12px 40px 10px; background: transparent; border: none;
-      border-bottom: 3px solid transparent; color: var(--text-dim);
+      border-bottom: 3px solid transparent; color: var(--grey-light);
       cursor: pointer; transition: color 0.12s, border-color 0.12s; gap: 1px;
       width: 128px; flex-shrink: 0; height: auto; overflow: visible;
     }
-    .day-tab:hover { color: var(--text); background: #f7f7f7; }
-    .day-tab.active { color: var(--text); border-bottom-color: var(--text); background: #f2f2f2; }
+    .day-tab:hover { color: var(--black); background: var(--grey-faint); }
+    .day-tab.active { color: var(--black); border-bottom-color: var(--black); background: var(--grey-faint); }
     .day-tab .tab-dow   { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-right: -0.1em; }
-    .day-tab .tab-num   { font-size: 1.9rem;  font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-top: 2px; }
+    .day-tab .tab-num   { font-size: 1.9rem;  font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-right: 0.04em; margin-top: 2px; }
     .day-tab .tab-mon   { font-size: 0.6rem; font-weight: 600; color: inherit; }
     .day-tab.active .tab-mon { opacity: 0.8; }
     .day-tab .tab-count-row { display: flex; align-items: baseline; gap: 4px; margin-top: 2px; }
-    .day-tab .tab-count { font-size: 0.58rem; font-weight: 500; color: var(--text-dim); white-space: nowrap; }
+    .day-tab .tab-count { font-size: 0.58rem; font-weight: 500; color: var(--grey-light); white-space: nowrap; }
     /* Temporarily hidden — the seen-once behavior isn't working well yet. */
-    .day-tab .tab-new   { display: none; font-size: 0.58rem; font-weight: 500; color: #d97706; white-space: nowrap; }
+    .day-tab .tab-new   { display: none; font-size: 0.58rem; font-weight: 500; color: var(--grey-medium); white-space: nowrap; }
 
     /* Multi-theatre time row */
     .card-times-multi {
@@ -238,7 +213,7 @@
     }
     .card-times-multi::-webkit-scrollbar { display: none; }
     .card-times-multi > .card-time { flex-shrink: 0; }
-    .time-theater { font-size: 1em; font-weight: 400; color: var(--text-muted); }
+    .time-theater { font-size: 1em; font-weight: 400; color: var(--grey-medium); }
     .card-badges-multi {
       display: flex; gap: 12px; align-items: flex-start; width: 100%;
       flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
@@ -247,66 +222,14 @@
     .card-badges-multi > .theater-badge { flex-shrink: 0; }
 
     /* ── Main ─────────────────────────────────────────────────────── */
-    .main { max-width: 645px; margin: 0 auto; padding: 12px 24px 80px; }
-    .main.week-mode  { max-width: none; padding: 0; }
-
-    /* ── Week view ────────────────────────────────────────────────── */
-    .week-groups { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
-    .week-group  { display: flex; flex-direction: column; }
-    .week-header-row {
-      display: grid; grid-template-columns: repeat(7, 1fr);
-      gap: 1px; background: var(--border); background-clip: content-box;
-      position: sticky; top: var(--nav-h, 65px); z-index: 10;
-      border-bottom: 1px solid var(--border);
-    }
-    .week-header {
-      background: var(--surface); padding: 7px 8px 5px;
-      display: flex; flex-direction: column; gap: 1px;
-    }
-    .week-header-dow {
-      display: none;
-      font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--text-dim);
-    }
-    .week-header-row.is-stuck .week-header-dow { display: block; }
-    .week-header-num {
-      font-size: 1.2rem; font-weight: 800; letter-spacing: -0.04em;
-      color: var(--text-dim); line-height: 1;
-    }
-    .week-header--today .week-header-num { color: var(--text); }
-    .week-content-row {
-      display: grid; grid-template-columns: repeat(7, 1fr);
-      gap: 1px; background: var(--border);
-    }
-    .week-cell {
-      background: var(--bg); padding: 10px 8px; min-height: 72px;
-    }
-    .week-cell--empty { background: var(--bg); min-height: 72px; }
-    .week-cell--today { background: #fafafa; }
-    .week-film {
-      display: flex; gap: 6px; align-items: flex-start;
-      margin-bottom: 9px;
-    }
-    .week-film:last-child { margin-bottom: 0; }
-    .week-film-body { flex: 1; min-width: 0; }
-    .week-film-title {
-      font-size: 0.76rem; font-weight: 700; color: var(--text);
-      line-height: 1.3; margin-bottom: 4px;
-      display: -webkit-box; -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical; overflow: hidden;
-    }
-    a.week-film-title { color: inherit; text-decoration: none; }
-    a.week-film-title:hover { text-decoration: underline; text-underline-offset: 2px; }
-    .week-film-times { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
-    .week-time { font-size: 0.62rem; font-weight: 400; color: var(--text-muted); }
-    .week-theater { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; align-self: center; color: var(--text); flex-basis: 100%; }
-    .week-no-films { font-size: 0.65rem; color: var(--text-dim); }
+    /* 12px side gutters match the header; max-width keeps cards 597px wide on desktop */
+    .main { max-width: 621px; margin: 0 auto; padding: 12px 12px 80px; }
 
     .error-notice {
       display: flex; gap: 8px; align-items: flex-start;
-      background: #fff0f0; border: 1.5px solid #ffb3b3;
+      background: var(--grey-faint); border: 1.5px solid var(--grey-light);
        padding: 12px 16px;
-      font-size: 0.84rem; font-weight: 500; color: #b00; margin-bottom: 16px;
+      font-size: 0.84rem; font-weight: 500; color: var(--black); margin-bottom: 16px;
     }
 
     /* ── Cards ────────────────────────────────────────────────────── */
@@ -314,22 +237,10 @@
 
     .card {
       position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--white);
+      border: 1px solid var(--grey-faint);
       overflow: hidden;
     }
-    /* No poster/still to anchor the action buttons to — pin them to the card
-       itself instead, at the same inset as the title, and give the title row
-       room so it doesn't run underneath them. */
-    .card.no-media .card-actions {
-      position: absolute; top: 20px; right: 22px;
-    }
-    .card.no-media .card-actions .heart-btn,
-    .card.no-media .card-actions .ticket-btn,
-    .card.no-media .card-actions .x-btn {
-      border: 1px solid var(--border);
-    }
-    .card.no-media .card-title-row { padding-right: 150px; }
 
     .card-content { padding: 20px 22px; }
 
@@ -339,29 +250,29 @@
     /* Theater link(s) stacked above the showtimes list */
     .card-time-row {
       display: flex; flex-direction: column; align-items: flex-start;
-      gap: 4px; margin-top: 4px;
+      gap: 4px; margin-top: 2.5px;
     }
     .card-time-row .pills-wrap { margin-top: 0; }
     .card-time {
-      font-size: 0.75rem; font-weight: 400; color: var(--text-muted);
+      font-size: 0.75rem; font-weight: 400; color: var(--grey-medium);
       letter-spacing: 0; line-height: 1.45; flex-shrink: 0;
       max-width: 100%; overflow-x: auto; overflow-y: hidden;
       white-space: nowrap; scrollbar-width: none;
     }
     .card-time::-webkit-scrollbar { display: none; }
-    .time-value { font-weight: 700; }
-    .time-sep { margin: 0 6px; color: var(--text-dim); }
+    .time-value { font-weight: 700; letter-spacing: -0.5px; }
+    .time-sep { margin: 0 6px; color: var(--grey-light); }
 
     .card-title-area { flex: 1; min-width: 0; }
     .card-title {
-      font-size: 1.5rem; font-weight: 800; color: var(--text);
-      line-height: 1.05; letter-spacing: -0.04em; margin-top: 0; margin-bottom: 4px;
+      font-size: 1.5rem; font-weight: 800; color: var(--black);
+      line-height: 1.05; letter-spacing: calc(-0.04em + 0.5px); margin-top: 0; margin-bottom: 4px;
     }
     .card-meta-secondary {
-      font-size: 0.82rem; font-weight: 400; color: var(--text-muted);
-      margin-bottom: 4px; line-height: 1.45;
+      font-size: 0.82rem; font-weight: 400; color: var(--grey-medium);
+      margin-bottom: 14px; line-height: 1.45;
     }
-    .card-meta-secondary .sep { margin: 0 6px; color: var(--text-dim); }
+    .card-meta-secondary .sep { margin: 0 6px; color: var(--grey-light); }
 
     /* Also-playing pill carousel + nav */
     .pills-wrap {
@@ -382,25 +293,26 @@
       display: flex; align-items: center;
       z-index: 2;
       background: none; border: none; padding: 0;
-      color: var(--text-muted);
+      color: var(--grey-medium);
       width: 56px; cursor: pointer; font-size: 1.05rem;
       transition: color 0.12s;
     }
     .pills-nav:first-child {
       left: 0; justify-content: flex-start; padding-left: 4px;
-      background: linear-gradient(to left, transparent, #fff 50%);
+      background: linear-gradient(to left, transparent, var(--white) 50%);
     }
     .pills-nav:last-child {
       right: 0; justify-content: flex-end; padding-right: 4px;
-      background: linear-gradient(to right, transparent, #fff 50%);
+      background: linear-gradient(to right, transparent, var(--white) 50%);
     }
-    .pills-nav:hover { color: var(--text); }
+    .card-body > .pills-wrap > .pills-nav { padding-bottom: 4px; }
+    .pills-nav:hover { color: var(--black); }
     .pills-nav[hidden] { visibility: hidden; pointer-events: none; display: flex !important; }
     .also-pill {
       flex-shrink: 0; padding: 3px 10px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--grey-faint);
       background: transparent;
-      font-size: 0.68rem; font-weight: 600; color: var(--text-muted);
+      font-size: 0.68rem; font-weight: 600; color: var(--grey-medium);
       white-space: nowrap; line-height: 1.5; letter-spacing: 0.01em;
       pointer-events: none; /* static — not interactive */
     }
@@ -408,7 +320,6 @@
 
     /* ── Body ─────────────────────────────────────────────────────── */
     .card-body { margin-top: 18px; }
-    .card.no-media .card-body { margin-top: 9px; }
 
     .img-wrap { position: relative; }
     .card-actions {
@@ -417,23 +328,23 @@
     }
     .heart-btn, .ticket-btn, .x-btn {
       width: 42px; height: 42px; border: none;
-      background: #fff;
+      background: var(--white);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; color: var(--text); padding: 0;
+      cursor: pointer; color: var(--black); padding: 0;
       transition: color 0.12s, background 0.12s, border-color 0.12s;
     }
-    .heart-btn:hover, .ticket-btn:hover, .x-btn:hover { background: var(--card-hover); color: var(--text); }
+    .heart-btn:hover, .ticket-btn:hover, .x-btn:hover { background: var(--grey-faint); color: var(--black); }
     .heart-btn svg, .ticket-btn svg, .x-btn svg { fill: none; transition: fill 0.12s; }
-    .heart-btn.liked { background: var(--text); color: #fff; }
+    .heart-btn.liked { background: var(--black); color: var(--white); }
     .heart-btn.liked svg { fill: currentColor; }
-    .ticket-btn.ticketed-here { background: var(--ticket-green); color: #fff; border: 2px solid var(--ticket-green); }
+    .ticket-btn.ticketed-here { background: var(--black); color: var(--white); border: 2px solid var(--black); }
     .ticket-btn.ticketed-here svg { fill: currentColor; }
-    .ticket-btn.ticketed-elsewhere { background: var(--ticket-orange); color: #fff; border: 2px solid var(--ticket-orange); }
+    .ticket-btn.ticketed-elsewhere { background: var(--grey-medium); color: var(--white); border: 2px solid var(--grey-medium); }
     .ticket-btn.ticketed-elsewhere svg { fill: currentColor; }
 
-    .card.liked-card { outline: 1px solid var(--text); outline-offset: -1px; }
-    .card.ticketed-card-here { outline: 1px solid var(--ticket-green); outline-offset: -1px; }
-    .card.ticketed-card-elsewhere { outline: 1px solid var(--ticket-orange); outline-offset: -1px; }
+    .card.liked-card { outline: 1px solid var(--black); outline-offset: -1px; }
+    .card.ticketed-card-here { outline: 2px solid var(--black); outline-offset: -2px; }
+    .card.ticketed-card-elsewhere { outline: 1px solid var(--grey-medium); outline-offset: -1px; }
     /* Dim everything but the title itself — nested opacity can't cancel a
        parent's, so fade each other section individually instead of the
        whole card. */
@@ -446,9 +357,9 @@
     .card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .x-chevron {
       background: none; border: none; cursor: pointer; padding: 4px;
-      color: var(--text); flex-shrink: 0; display: flex; align-items: center;
+      color: var(--black); flex-shrink: 0; display: flex; align-items: center;
     }
-    .x-chevron:hover { color: var(--text-dim); }
+    .x-chevron:hover { color: var(--grey-light); }
     .x-chevron svg { transition: transform 0.2s; }
     .card.x-collapsed .x-chevron svg { transform: rotate(-90deg); }
     .card.x-collapsed .card-time-row,
@@ -464,6 +375,12 @@
       width: calc(100% + 44px); margin: 0 -22px 16px;
       aspect-ratio: 16 / 9; object-fit: cover; object-position: center;
     }
+    /* Stand-in for missing artwork: same frame as the image, flat light grey */
+    .card-img-filler {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; aspect-ratio: 16 / 9; background: var(--grey-faint);
+      font-size: 0.78rem; color: var(--grey-light);
+    }
     .card-img--letterbox { position: relative; z-index: 2; background: transparent; object-fit: contain; }
     .img-wrap--letterbox { overflow: hidden; }
     .card-img-bg {
@@ -473,12 +390,12 @@
       filter: blur(28px) brightness(0.55);
       transform: scale(1.15); /* hide soft blurred edge from clipped view */
     }
-    .card-img-scrim { position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.25); }
+    .card-img-scrim { position: absolute; inset: 0; z-index: 1; background: color-mix(in srgb, var(--black) 25%, transparent); }
 
     .card-desc {
       position: relative;
       font-size: 0.78rem; font-weight: 400;
-      color: var(--text-secondary); line-height: 20.1px;
+      color: var(--grey-medium); line-height: 19.1px; letter-spacing: -0.25px;
     }
     .card-desc-text {
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
@@ -493,7 +410,7 @@
       display: inline-block;
       background: none; border: none; padding: 0 0 0 4px;
       font: inherit; font-size: 0.78rem; font-weight: 600;
-      color: var(--text); text-decoration: none;
+      color: inherit; text-decoration: none;
       cursor: pointer;
     }
     .card-desc-toggle:hover { text-decoration: underline; }
@@ -503,7 +420,7 @@
     /* Fallback for the rare quote-only body (no leading text to measure) —
        keeps the old overlay-on-last-line behavior. */
     .card-desc-toggle--overlay {
-      background: var(--card);
+      background: var(--white);
       position: absolute; right: 0; bottom: 0;
     }
     .card-desc-text.expanded ~ .card-desc-toggle--overlay {
@@ -512,44 +429,43 @@
     }
 
     .card-quote {
-      border-left: 3px solid var(--text);
+      border-left: 3px solid var(--black);
       padding: 4px 0 4px 14px;
       margin: 14px 0 4px;
       font-style: italic;
       font-size: 0.9rem; font-weight: 400;
-      color: var(--text-secondary); line-height: 1.6;
+      color: var(--black); line-height: 1.6;
     }
 
     /* Theater badge — plain text, bold black */
     .theater-badge {
       display: inline-flex; align-items: center;
-      font-size: 0.75rem; font-weight: 400; color: var(--text);
+      font-size: 0.75rem; font-weight: 400; color: var(--black);
       line-height: 1.45;
       background: transparent; border: none;
-      text-decoration: none;
+      text-decoration: underline; text-underline-offset: 2px;
       transition: color 0.12s;
     }
-    a.theater-badge:hover { text-decoration: underline; text-underline-offset: 2px; }
     .time-link { color: inherit; text-decoration: none; }
-    .card-time.time-link { color: var(--text-muted); }
+    .card-time.time-link { color: var(--grey-medium); }
     .time-link:hover { text-decoration: underline; text-underline-offset: 2px; }
     /* Temporarily hidden — the seen-once behavior isn't working well yet. */
     .card-new-label {
       display: none;
-      font-size: 0.7rem; font-weight: 700; color: #d97706;
+      font-size: 0.7rem; font-weight: 700; color: var(--grey-medium);
       letter-spacing: 0; vertical-align: middle;
     }
 
     .section-label {
-      font-size: 0.82rem; font-weight: 400; color: var(--text-muted);
+      font-size: 0.75rem; font-weight: 400; color: var(--grey-medium);
       margin-bottom: 2px;
     }
     .only-today-label {
-      font-size: 0.75rem; font-weight: 700; color: #d97706;
+      font-size: 0.75rem; font-weight: 700; color: var(--orange);
       letter-spacing: 0; vertical-align: baseline;
     }
     a.also-pill { text-decoration: none; cursor: pointer; pointer-events: auto; }
-    a.also-pill:hover { background: var(--card-hover); border-color: var(--border); color: var(--text-muted); }
+    a.also-pill:hover { background: var(--grey-faint); border-color: var(--grey-faint); color: var(--grey-medium); }
 
     /* ── Empty / loading ──────────────────────────────────────────── */
 
@@ -558,73 +474,76 @@
       position: fixed; bottom: 24px; right: 24px; z-index: 500;
       width: 36px; height: 36px; padding: 0;
       display: flex; align-items: center; justify-content: center;
-      background: none; border: none; color: rgba(0,0,0,0.08); cursor: pointer;
+      background: none; border: none; color: color-mix(in srgb, var(--black) 8%, transparent); cursor: pointer;
       transition: color 0.12s;
     }
-    .info-btn:hover { color: rgba(0,0,0,0.3); }
+    .info-btn:hover { color: color-mix(in srgb, var(--black) 30%, transparent); }
     .status-backdrop {
-      position: fixed; inset: 0; z-index: 700; background: rgba(0,0,0,0.4);
+      position: fixed; inset: 0; z-index: 700; background: color-mix(in srgb, var(--black) 40%, transparent);
       display: none; align-items: center; justify-content: center; padding: 24px;
     }
     .status-backdrop.open { display: flex; }
     .status-modal {
-      background: #fff; border: 1px solid var(--border);
+      background: var(--white); border: 1px solid var(--grey-faint);
       width: 100%; max-width: 480px; max-height: 80vh;
       display: flex; flex-direction: column;
     }
     .status-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      padding: 16px 20px; border-bottom: 1px solid var(--grey-faint);
       font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em;
     }
     .status-close {
       background: none; border: none; cursor: pointer; padding: 0 2px;
-      font-size: 1.4rem; line-height: 1; color: var(--text-muted);
+      font-size: 1.4rem; line-height: 1; color: var(--grey-medium);
     }
-    .status-close:hover { color: var(--text); }
+    .status-close:hover { color: var(--black); }
     .status-body { overflow-y: auto; padding: 4px 20px 12px; }
-    .status-empty { padding: 20px 0; font-size: 0.82rem; color: var(--text-muted); }
-    .status-item { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; line-height: 1.45; }
+    .status-empty { padding: 20px 0; font-size: 0.82rem; color: var(--grey-medium); }
+    .status-item { padding: 12px 0; border-bottom: 1px solid var(--grey-faint); font-size: 0.82rem; line-height: 1.45; }
     .status-item:last-child { border-bottom: none; }
     .status-item-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
-    .status-item-time { font-weight: 400; color: var(--text-dim); white-space: nowrap; }
-    .status-item-msg { color: var(--text-muted); }
-    .status-item-note { color: var(--text-dim); margin-top: 2px; }
+    .status-item-time { font-weight: 400; color: var(--grey-light); white-space: nowrap; }
+    .status-item-msg { color: var(--grey-medium); }
+    .status-item-note { color: var(--grey-light); margin-top: 2px; }
     @media (max-width: 560px) { .info-btn, .status-backdrop { display: none !important; } }
 
-    /* ── Search overlay (desktop only, opened with the S key) ─────── */
+    /* ── Search: field lives in the header, results cover the page below it ── */
+    .search-field {
+      flex-shrink: 0; width: 260px; height: 32px; padding: 0;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--grey-light);
+      transition: color 0.12s;
+    }
+    .search-field:focus-within { color: var(--grey-medium); }
+    .search-field > svg { order: 3; flex-shrink: 0; }
+    .search-input {
+      order: 1; flex: 1; min-width: 0; border: none; outline: none; background: none;
+      font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--black);
+      text-align: right;
+    }
+    .search-input::placeholder { color: var(--grey-light); font-weight: 500; }
+    .search-clear {
+      order: 2; display: none; flex-shrink: 0; border: none; background: none; cursor: pointer;
+      padding: 0 2px; font-size: 1.1rem; line-height: 1; color: var(--grey-light);
+    }
+    .search-clear:hover { color: var(--black); }
+    .search-field.has-text .search-clear { display: block; }
     .search-overlay {
-      position: fixed; inset: 0; z-index: 650; background: var(--bg);
-      display: none; flex-direction: column;
+      position: fixed; left: 0; right: 0; bottom: 0; top: var(--search-top, 0px);
+      z-index: 650; background: var(--white); display: none; flex-direction: column;
     }
     .search-overlay.open { display: flex; }
-    .search-top { flex-shrink: 0; border-bottom: 1px solid var(--border); background: var(--bg); }
-    .search-bar {
-      max-width: 645px; margin: 0 auto; padding: 14px 24px;
-      display: flex; align-items: center; gap: 12px; color: var(--text-dim);
-    }
-    .search-input {
-      flex: 1; min-width: 0; border: none; outline: none; background: none;
-      font: inherit; font-size: 1.1rem; font-weight: 600; color: var(--text);
-      letter-spacing: -0.01em;
-    }
-    .search-input::placeholder { color: var(--text-dim); font-weight: 500; }
-    .search-esc {
-      flex-shrink: 0; border: 1px solid var(--border); background: none; cursor: pointer;
-      padding: 3px 8px; font: inherit; font-size: 0.68rem; font-weight: 600; color: var(--text-dim);
-    }
-    .search-esc:hover { color: var(--text); background: var(--card-hover); }
     .search-scroll { flex: 1; overflow-y: auto; }
-    .search-results { max-width: 645px; margin: 0 auto; padding: 16px 24px 80px; }
-    .search-note { font-size: 0.82rem; color: var(--text-muted); padding: 24px 0; }
+    .search-results { max-width: 621px; margin: 0 auto; padding: 16px 12px 80px; }
+    .search-note { font-size: 0.82rem; color: var(--grey-medium); padding: 24px 0; }
     .search-note--tail { padding: 4px 0 0; }
     .search-day {
-      font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+      font-size: 0.82rem; font-weight: 600; color: var(--grey-medium);
       margin: 0 0 6px;
     }
     .search-item + .search-item { margin-top: 20px; }
     body.search-locked { overflow: hidden; }
-    @media (max-width: 560px) { .search-overlay { display: none !important; } }
 
     /* ── Empty state ──────────────────────────────────────────────── */
     .empty-state {
@@ -632,12 +551,12 @@
       justify-content: center; gap: 18px; padding: 80px 20px;
     }
     .empty-text {
-      font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+      font-size: 0.9rem; font-weight: 500; color: var(--grey-medium);
       text-align: center; line-height: 1.6; max-width: 300px;
     }
     .empty-reset {
       display: flex; align-items: center;
-      background: var(--text); border: none; color: #fff;
+      background: var(--black); border: none; color: var(--white);
       padding: 8px 20px; cursor: pointer;
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em;
       transition: opacity 0.15s;
@@ -646,7 +565,7 @@
 
     .no-screenings {
       text-align: center; padding: 60px 20px;
-      color: var(--text-muted); font-size: 1rem; font-weight: 500;
+      color: var(--grey-medium); font-size: 1rem; font-weight: 500;
     }
 
     #loading-overlay {
@@ -656,7 +575,7 @@
     }
     .loader-ring {
       width: 32px; height: 32px;
-      border: 2.5px solid rgba(0,0,0,0.08); border-top-color: var(--text-dim);
+      border: 2.5px solid color-mix(in srgb, var(--black) 8%, transparent); border-top-color: var(--grey-light);
       border-radius: 50%; animation: spin 0.7s linear infinite;
     }
 
@@ -666,9 +585,11 @@
       .card-img  { width: calc(100% + 32px); margin-left: -16px; margin-right: -16px; }
       .card-time { min-width: 80px; }
 
-      /* Likes toggle is hidden everywhere, Calendar view and the Cinema NYC
-         title are desktop-only — nothing left to show in this bar on mobile */
-      .filters-top { display: none; }
+      /* Likes toggle is hidden everywhere, so on mobile this bar is just the
+         title on the left and the search field opposite it */
+      .filters-top { padding: 8px 12px 0; border-bottom: none; }
+      .search-field { flex: 0 1 200px; width: auto; height: 40px; }
+      .search-input { font-size: 1rem; } /* 16px stops iOS zooming in on focus */
 
       /* No prev/next arrows on the date picker — swipe/scroll instead */
       .day-nav-btn { display: none; }
@@ -690,9 +611,10 @@
       <span>Likes</span>
       <div class="toggle-track"><div class="toggle-thumb"></div></div>
     </div>
-    <div class="large-toggle" id="week-btn" onclick="toggleWeekView()">
-      <span>Calendar</span>
-      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    <div class="search-field" id="search-field">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="search-input" type="text" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search titles or directors" oninput="onSearchInput()">
+      <button class="search-clear" onclick="closeSearch(true)" aria-label="Clear search">&times;</button>
     </div>
   </div>
   <div class="mobile-filter-bar">
@@ -773,13 +695,6 @@
 </div>
 
 <div class="search-overlay" id="search-overlay">
-  <div class="search-top">
-    <div class="search-bar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="search-input" id="search-input" type="text" placeholder="Search titles or directors" autocomplete="off" spellcheck="false" aria-label="Search titles or directors" oninput="onSearchInput()">
-      <button class="search-esc" onclick="closeSearch()">esc</button>
-    </div>
-  </div>
   <div class="search-scroll" id="search-scroll"><div class="search-results" id="search-results"></div></div>
 </div>
 
@@ -870,7 +785,6 @@ function pillLabel(other, current) {
 
 let data = null;
 let activeDay    = null;
-let weekView     = false;
 let showLikedOnly = false;
 
 function toISODate(d) {
@@ -898,153 +812,6 @@ function defaultDay() {
   const isLateET = nowET.getHours() > 21 || (nowET.getHours() === 21 && nowET.getMinutes() >= 45);
   if (!isLateET) return days[0];
   return days.find(d => d > days[0]) || days[0];
-}
-
-function toggleWeekView() {
-  weekView = !weekView;
-  document.getElementById('week-btn').classList.toggle('active', weekView);
-  document.querySelector('.main').classList.toggle('week-mode', weekView);
-  document.querySelector('.day-tabs-outer').style.display = weekView ? 'none' : '';
-  if (!weekView && window._weekScrollHandler) {
-    window.removeEventListener('scroll', window._weekScrollHandler);
-    window._weekScrollHandler = null;
-  }
-  renderCards();
-}
-
-function groupScreeningsForWeek(screenings) {
-  const map = new Map();
-  screenings.forEach(s => {
-    const k = normTitle(s.title);
-    if (!map.has(k)) map.set(k, {
-      title: s.title, filmUrl: s.filmUrl,
-      director: s.director || null, runtime: s.runtime || null,
-      sessions: [], minSort: Infinity,
-    });
-    const g = map.get(k);
-    if (s.title.length > g.title.length) g.title = s.title;
-    if (!g.filmUrl && s.filmUrl) g.filmUrl = s.filmUrl;
-    if (!g.director && s.director) g.director = s.director;
-    if (!g.runtime && s.runtime) g.runtime = s.runtime;
-    if (!g.sessions.some(x => x.theaterKey === s.theaterKey && x.time === s.time)) {
-      g.sessions.push({ time: s.time, sortTime: s.sortTime, ticketUrl: s.ticketUrl, theaterKey: s.theaterKey, filmUrl: s.filmUrl });
-      g.sessions.sort((a, b) => a.sortTime - b.sortTime);
-    }
-    if (s.sortTime < g.minSort) g.minSort = s.sortTime;
-  });
-  return Array.from(map.values())
-    .sort((a, b) => a.minSort - b.minSort);
-}
-
-function buildWeekFilmEntry(g) {
-  // Group sessions by theatre so multiple times at the same theatre render as "T1 T2 Theatre"
-  const byTheatre = new Map();
-  g.sessions.forEach(sess => {
-    if (!byTheatre.has(sess.theaterKey)) byTheatre.set(sess.theaterKey, []);
-    byTheatre.get(sess.theaterKey).push(sess);
-  });
-  const timesHtml = '<div class="week-film-times">' +
-    Array.from(byTheatre.entries()).map(([tk, sessions]) => {
-      const timeSpans = sessions.map(sess => {
-        const href = sess.ticketUrl || sess.filmUrl || g.filmUrl;
-        return href
-          ? '<a href="' + esc(href) + '" target="_blank" rel="noopener" class="week-time time-link">' + esc(sess.time) + '</a>'
-          : '<span class="week-time">' + esc(sess.time) + '</span>';
-      }).join(' ');
-      const label = '<span class="week-theater">' + esc(THEATER_SHORT[tk] || tk) + '</span>';
-      return label + timeSpans;
-    }).join('') +
-  '</div>';
-  const titleHtml = g.filmUrl
-    ? '<a href="' + esc(g.filmUrl) + '" target="_blank" rel="noopener" class="week-film-title">' + esc(g.title) + '</a>'
-    : '<div class="week-film-title">' + esc(g.title) + '</div>';
-  return '<div class="week-film">' +
-    '<div class="week-film-body">' + titleHtml + timesHtml + '</div>' +
-  '</div>';
-}
-
-function renderWeekView() {
-  const nav = document.querySelector('.sticky-nav');
-  if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
-
-  const content = document.getElementById('content');
-  const daySet  = new Set(data.days);
-
-  const allScreenings = (data.screenings || []).filter(s =>
-    selectedTheaters.has(s.theaterKey) && (!showLikedOnly || likedFilms.has(normTitle(s.title)))
-  );
-  const byDate = new Map();
-  allScreenings.forEach(s => {
-    if (!byDate.has(s.date)) byDate.set(s.date, []);
-    byDate.get(s.date).push(s);
-  });
-
-  const today = new Date(); today.setHours(0,0,0,0);
-  const todayStr = toISODate(today);
-  const dow = today.getDay();
-  const monday = new Date(today);
-  monday.setDate(today.getDate() - (dow === 0 ? 6 : dow - 1));
-
-  const lastDate = new Date(data.days[data.days.length - 1] + 'T00:00:00');
-  const totalDays = Math.floor((lastDate - monday) / 86400000) + 1;
-  const totalWeeks = Math.ceil(totalDays / 7);
-
-  const DOWS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  let html = '<div class="week-groups">';
-
-  for (let w = 0; w < totalWeeks; w++) {
-    // Per-week sticky header row: DOW label + date number
-    html += '<div class="week-group"><div class="week-header-row">';
-    for (let d = 0; d < 7; d++) {
-      const date = new Date(monday);
-      date.setDate(monday.getDate() + w * 7 + d);
-      const isToday = toISODate(date) === todayStr;
-      html += '<div class="week-header' + (isToday ? ' week-header--today' : '') + '">' +
-        '<span class="week-header-dow">' + DOWS[d] + '</span>' +
-        '<span class="week-header-num">' + date.getDate() + '</span>' +
-      '</div>';
-    }
-    html += '</div><div class="week-content-row">';
-    for (let d = 0; d < 7; d++) {
-      const date = new Date(monday);
-      date.setDate(monday.getDate() + w * 7 + d);
-      const dateStr = toISODate(date);
-
-      // Hide listings for days already past (viewer's local date), same as days
-      // outside the scraped window — a stale publish can otherwise leave old
-      // showtimes sitting in the grid.
-      if (!daySet.has(dateStr) || dateStr < todayStr) {
-        html += '<div class="week-cell week-cell--empty"></div>';
-        continue;
-      }
-      const isToday = dateStr === todayStr;
-      const groups  = groupScreeningsForWeek(byDate.get(dateStr) || []);
-
-      html += '<div class="week-cell' + (isToday ? ' week-cell--today' : '') + '">';
-      if (groups.length === 0) {
-        html += '<div class="week-no-films">—</div>';
-      } else {
-        groups.forEach(g => { html += buildWeekFilmEntry(g); });
-      }
-      html += '</div>';
-    }
-    html += '</div></div>';
-  }
-
-  html += '</div>';
-  content.innerHTML = html;
-
-  if (window._weekScrollHandler) window.removeEventListener('scroll', window._weekScrollHandler);
-  window._weekScrollHandler = function() {
-    const navH = (document.querySelector('.sticky-nav')?.offsetHeight || 65) + 1;
-    const rows = document.querySelectorAll('.week-header-row');
-    if (!rows.length) return;
-    let active = rows[0];
-    rows.forEach(row => { if (row.getBoundingClientRect().top <= navH) active = row; });
-    rows.forEach(row => row.classList.toggle('is-stuck', row === active));
-  };
-  window.addEventListener('scroll', window._weekScrollHandler, { passive: true });
-  window._weekScrollHandler();
 }
 
 function showLoading() {
@@ -1198,7 +965,8 @@ function openStatus() {
 function closeStatus() { document.getElementById('status-backdrop').classList.remove('open'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStatus(); });
 
-/* ── Search (desktop, S key) ─────────────────────────────────────── */
+/* ── Search (S key focuses the field) ─────────────────────────────────────── */
+// The search field sits in the header (S focuses it); results take over the page below it.
 // Searches every upcoming day at once, across all theaters. Films are ranked by
 // how well the words match (exact title → title prefix → title phrase → all
 // words in title → director), then listed soonest to latest.
@@ -1235,17 +1003,25 @@ function searchDayLabel(dateStr) {
   return pretty;
 }
 
+function setSearchTop() {
+  const bar = document.querySelector('.filters-top');
+  document.getElementById('search-overlay').style.setProperty('--search-top', bar.getBoundingClientRect().bottom + 'px');
+}
+
 function openSearch() {
   if (searchOpen || !data) return;
   searchOpen = true;
+  setSearchTop();
   document.getElementById('search-overlay').classList.add('open');
   document.body.classList.add('search-locked');
-  const input = document.getElementById('search-input');
-  input.focus(); input.select();
   refreshSearch();
 }
 
-function closeSearch() {
+// clear = also empty and leave the field (Esc, the × button)
+function closeSearch(clear = false) {
+  const input = document.getElementById('search-input');
+  if (clear) { input.value = ''; input.blur(); }
+  document.getElementById('search-field').classList.toggle('has-text', !!input.value);
   if (!searchOpen) return;
   searchOpen = false;
   document.getElementById('search-overlay').classList.remove('open');
@@ -1254,8 +1030,14 @@ function closeSearch() {
 }
 
 function onSearchInput() {
+  const input = document.getElementById('search-input');
+  document.getElementById('search-field').classList.toggle('has-text', !!input.value);
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(refreshSearch, 120);
+  searchTimer = setTimeout(() => {
+    if (!input.value.trim()) closeSearch();
+    else if (searchOpen) refreshSearch();
+    else openSearch();
+  }, 120);
 }
 
 function refreshSearch() {
@@ -1277,9 +1059,19 @@ function refreshSearch() {
   const raw = (data.screenings || []).filter(s =>
     days.has(s.date) && !(s.date === today && s.sortTime < nowMinutes));
 
-  const ranked = [];
+  // One result per film: its soonest day leads, and the card's own
+  // "Additional days" carousel carries every other date.
+  const byFilm = new Map();
   groupByFilmDay(raw).forEach(g => {
-    const rank = searchRank(phrase, words, g.title, g.director);
+    const k = normTitle(g.title);
+    const cur = byFilm.get(k);
+    if (!cur) { byFilm.set(k, { g, director: g.director }); return; }
+    if (!cur.director && g.director) cur.director = g.director;
+    if (g.date < cur.g.date || (g.date === cur.g.date && g.minSort < cur.g.minSort)) cur.g = g;
+  });
+  const ranked = [];
+  byFilm.forEach(({ g, director }) => {
+    const rank = searchRank(phrase, words, g.title, director);
     if (rank !== null) ranked.push({ g, rank });
   });
   ranked.sort((a, b) => a.rank - b.rank || a.g.date.localeCompare(b.g.date) || a.g.minSort - b.g.minSort);
@@ -1316,14 +1108,18 @@ function refreshSearch() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeSearch(); return; }
+  const input = document.getElementById('search-input');
+  if (e.key === 'Escape') {
+    if (searchOpen || input.value || document.activeElement === input) closeSearch(true);
+    return;
+  }
   if (e.key.toLowerCase() !== 's' || e.metaKey || e.ctrlKey || e.altKey) return;
   const el = e.target;
   if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-  if (window.innerWidth <= 560) return; // desktop only
   if (document.getElementById('status-backdrop').classList.contains('open')) return;
   e.preventDefault();
-  openSearch();
+  input.focus();
+  input.select();
 });
 
 /* ── Render ──────────────────────────────────────────────────────── */
@@ -1562,13 +1358,25 @@ function makeActionBtns(title, date) {
 /* Shared image-probe helper — detects landscape/portrait and inserts into .card-image-slot.
    Both orientations render in the same full-width 16:9 frame so cards stay visually
    consistent; portrait posters are letterboxed (object-fit: contain) on a near-black bed. */
+// No artwork: show a light grey block in the image's place, with the action
+// buttons in its top-right corner like on a real image.
+function showMediaFiller(card, title, date, showHeart) {
+  const slot = card.querySelector('.card-image-slot');
+  if (slot) slot.remove();
+  const body = card.querySelector('.card-body');
+  const wrap = document.createElement('div');
+  wrap.className = 'img-wrap';
+  wrap.style.cssText = 'position:relative; width:calc(100% + 44px); margin:0 -22px ' + (body.children.length > 0 ? '16px' : '0') + ';';
+  const filler = document.createElement('div');
+  filler.className = 'card-img-filler';
+  filler.textContent = 'No image available.';
+  wrap.appendChild(filler);
+  if (showHeart) wrap.appendChild(makeActionBtns(title, date));
+  body.insertBefore(wrap, body.firstChild);
+}
+
 function probeImage(card, imageUrl, title, date, showHeart = false) {
-  if (!imageUrl) {
-    card.querySelector('.card-image-slot').remove();
-    card.classList.add('no-media');
-    if (showHeart) card.querySelector('.card-content').appendChild(makeActionBtns(title, date));
-    return;
-  }
+  if (!imageUrl) { showMediaFiller(card, title, date, showHeart); return; }
   const probe = new Image();
   probe.onload = function() {
     const slot = card.querySelector('.card-image-slot');
@@ -1601,12 +1409,7 @@ function probeImage(card, imageUrl, title, date, showHeart = false) {
     card.querySelector('.card-body').insertBefore(wrap, card.querySelector('.card-body').firstChild);
     slot.remove();
   };
-  probe.onerror = function() {
-    const s = card.querySelector('.card-image-slot');
-    if (s) s.remove();
-    card.classList.add('no-media');
-    if (showHeart) card.querySelector('.card-content').appendChild(makeActionBtns(title, date));
-  };
+  probe.onerror = function() { showMediaFiller(card, title, date, showHeart); };
   probe.src = imageUrl;
 }
 
@@ -1653,8 +1456,6 @@ function renderCards() {
     content.innerHTML = '<div id="loading-overlay"><div class="loader-ring"></div></div>';
     return;
   }
-
-  if (weekView) { renderWeekView(); return; }
 
   let raw = (data.screenings || []).filter(s => s.date === activeDay && selectedTheaters.has(s.theaterKey));
   if (showLikedOnly) raw = raw.filter(s => likedFilms.has(normTitle(s.title)));
@@ -1739,8 +1540,9 @@ function buildIndieCard(g) {
 
   // "Additional days" pills — other dates at any indie theatre
   const otherDayMap = new Map();
+  const stillAhead = new Set(upcomingDays());
   (data.screenings || []).forEach(o => {
-    if (normTitle(o.title) === normTitle(g.title) && o.date !== g.date) {
+    if (normTitle(o.title) === normTitle(g.title) && o.date !== g.date && stillAhead.has(o.date)) {
       const k = o.date + '|' + o.theaterKey + '|' + o.time;
       if (!otherDayMap.has(k)) otherDayMap.set(k, o);
     }
@@ -1749,7 +1551,7 @@ function buildIndieCard(g) {
     a.date.localeCompare(b.date) || a.sortTime - b.sortTime
   );
   const pillsHtml = alsoPlaying.length
-    ? '<div class="section-label" style="margin-top:16.5px">Additional days</div>' +
+    ? '<div class="section-label" style="margin-top:16px">Additional days</div>' +
       '<div class="pills-wrap"><button class="pills-nav" onclick="scrollPills(this,-1)">‹</button><div class="card-pills-carousel">' +
         alsoPlaying.map(o => {
           const href = o.ticketUrl || o.filmUrl;
